@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3b74c6d2-d83b-47c7-9e5d-5b4630f389ce",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/overview.architecture.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/overview.html",
+  "specification": {
+    "sha256": "705967c9d9a934f8eb58e49877ca1eda8b5f3d492fdd28af402a9f1f59adb38d",
+    "bytes": 8230
+  },
+  "artifact": {
+    "sha256": "db58ce37d4912c21098ca22fffdabce53f0c89af7a855efccfd6ab0f214aa251",
+    "bytes": 874721
+  }
+}

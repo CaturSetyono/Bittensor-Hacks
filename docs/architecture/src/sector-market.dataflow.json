@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Sector 1: market prediction",
+    "output": "docs/architecture/sector-market-prediction.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Bittensor subnets"
+    },
+    {
+      "label": "Subnet gateway"
+    },
+    {
+      "label": "Views"
+    },
+    {
+      "label": "Risk models"
+    },
+    {
+      "label": "Agents and alerts"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "synth",
+      "type": "cloud",
+      "label": "SN50 Synth \u00b7 MOCK",
+      "sublabel": "price percentiles 1h/24h",
+      "tag": "MOCK: no key",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "vanta",
+      "type": "cloud",
+      "label": "SN8 Vanta \u00b7 MOCK",
+      "sublabel": "miner positions",
+      "tag": "MOCK: no key",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "numinous",
+      "type": "cloud",
+      "label": "SN6 Numinous \u00b7 LIVE",
+      "sublabel": "event forecasts (dkg)",
+      "tag": "LIVE",
+      "stage": 0,
+      "row": 3
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "recordCall + memo",
+      "sublabel": "sha256 in/out, retry once",
+      "tag": "cache 5-10 min",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "In-memory store",
+      "sublabel": "snapshots, lost on restart",
+      "tag": "lost on restart",
+      "stage": 1,
+      "row": 4
+    },
+    {
+      "id": "fan",
+      "type": "frontend",
+      "label": "Forecast fan",
+      "sublabel": "BTC ETH SOL XRP HYPE",
+      "tag": "p05-p95, volatility",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "consensus",
+      "type": "frontend",
+      "label": "Miner consensus",
+      "sublabel": "long/short, incl. HBAR",
+      "tag": "/predict/[asset]",
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "events",
+      "type": "frontend",
+      "label": "Event radar",
+      "sublabel": "conflict groups by entity",
+      "tag": "/events",
+      "stage": 2,
+      "row": 3
+    },
+    {
+      "id": "position",
+      "type": "backend",
+      "label": "Position risk",
+      "sublabel": "liq. price, P(liq), VaR 95%",
+      "tag": "POST /api/v1/position",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "calibration",
+      "type": "backend",
+      "label": "Calibration",
+      "sublabel": "needs stored history",
+      "tag": "needs history",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "signal",
+      "type": "backend",
+      "label": "Market signal",
+      "sublabel": "0.5 / 0.3 / 0.2, renormalised",
+      "tag": "-100 to +100",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "nimbus",
+      "type": "security",
+      "label": "nimbus",
+      "sublabel": "close 40%, reduce 15%, watch 5%",
+      "tag": "Position Guardian",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "atlas",
+      "type": "security",
+      "label": "atlas",
+      "sublabel": "risk-off <= -30 or vol > 120%",
+      "tag": "Market Forecaster",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "watch",
+      "type": "messagebus",
+      "label": "Watchlist alerts",
+      "sublabel": "|signal| >= 60, vol > 100%",
+      "tag": "6 h dedupe",
+      "stage": 4,
+      "row": 2
+    },
+    {
+      "id": "lumen",
+      "type": "security",
+      "label": "lumen",
+      "sublabel": "alert 50%, monitor 20%",
+      "tag": "Event Analyst",
+      "stage": 4,
+      "row": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "synth-in",
+      "from": "synth",
+      "to": "gateway",
+      "label": "percentiles"
+    },
+    {
+      "id": "vanta-in",
+      "from": "vanta",
+      "to": "gateway",
+      "label": "positions"
+    },
+    {
+      "id": "numinous-in",
+      "from": "numinous",
+      "to": "gateway",
+      "label": "forecasts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "record",
+      "from": "gateway",
+      "to": "store",
+      "label": "CallRecord"
+    },
+    {
+      "id": "to-fan",
+      "from": "gateway",
+      "to": "fan",
+      "label": "PriceForecast"
+    },
+    {
+      "id": "to-consensus",
+      "from": "gateway",
+      "to": "consensus",
+      "label": "MinerConsensus"
+    },
+    {
+      "id": "to-events",
+      "from": "gateway",
+      "to": "events",
+      "label": "EventGroup[]",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fan-position",
+      "from": "fan",
+      "to": "position",
+      "label": "fan bands"
+    },
+    {
+      "id": "fan-calibration",
+      "from": "fan",
+      "to": "calibration",
+      "label": "hourly snapshot",
+      "variant": "dashed"
+    },
+    {
+      "id": "fan-signal",
+      "from": "fan",
+      "to": "signal",
+      "label": "median move"
+    },
+    {
+      "id": "consensus-signal",
+      "from": "consensus",
+      "to": "signal",
+      "label": "long vs short"
+    },
+    {
+      "id": "events-signal",
+      "from": "events",
+      "to": "signal",
+      "label": "event pressure"
+    },
+    {
+      "id": "position-nimbus",
+      "from": "position",
+      "to": "nimbus",
+      "label": "P(liquidation)"
+    },
+    {
+      "id": "signal-atlas",
+      "from": "signal",
+      "to": "atlas",
+      "label": "signal + vol"
+    },
+    {
+      "id": "signal-watch",
+      "from": "signal",
+      "to": "watch",
+      "label": "score"
+    },
+    {
+      "id": "events-lumen",
+      "from": "events",
+      "to": "lumen",
+      "label": "top event / entity",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Status, 24 Dec 2026",
+      "items": [
+        "LIVE: SN6 Numinous (free API, no key)",
+        "MOCK: SN50 Synth and SN8 Vanta run on simulated data until SYNTH_API_KEY and VANTA_API_KEY are set",
+        "Synth's API returned 404 on 24 Dec; check it again before relying on it",
+        "Live needs VIBIT_DATA=live plus the subnet's key; every mock value is labelled mock in the UI"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where each feature shows",
+      "items": [
+        "Forecast fan, consensus, signal: /predict, /predict/[asset], GET /api/v1/predict, MCP predict_asset",
+        "Position risk: /predict/[asset] form, POST /api/v1/position, MCP position_risk",
+        "Event radar: /events, GET /api/v1/events, MCP event_forecasts",
+        "Calibration: /predict/[asset] (settled count, band coverage)",
+        "Watchlist: /watchlist, /api/v1/watch, MCP watch; agents: /agents, MCP run_agent"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Models and rules",
+      "items": [
+        "Signal = Synth direction 0.5 + Vanta consensus 0.3 + event pressure 0.2; weights of missing parts are spread over the rest",
+        "Event pressure = highest probability among conflict-type events (de-escalation relations excluded)",
+        "Position risk: isolated margin, 0.5% maintenance, reflection approximation on the fan; Synth's liquidation table is added when live",
+        "Synth covers BTC, ETH, SOL, XRP, HYPE; HBAR gets Vanta consensus and events only",
+        "atlas watches BTC, ETH, SOL; nimbus three sample positions (BTC 10x long, ETH 5x short, SOL 20x long); lumen Iran, Russia, United States, China"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What is missing",
+      "items": [
+        "API keys for Synth and Vanta, so 2 of the 3 prediction subnets can go live",
+        "Persistent storage: snapshots and call records live in memory, so calibration has no history after a restart",
+        "Synth liquidation table is only fetched in live mode"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Where in the code",
+      "items": [
+        "apps/web/src/lib/subnets/synth.ts, vanta.ts, numinous.ts, call.ts, registry.ts",
+        "apps/web/src/lib/service.ts (assetView, positionView, eventsView)",
+        "apps/web/src/lib/risk/score.ts, position.ts, calibration.ts",
+        "apps/web/src/lib/agents.ts, watch.ts"
+      ]
+    }
+  ]
+}

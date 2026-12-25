@@ -1,0 +1,504 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "vibit: system overview",
+  "output": "docs/architecture/overview.html",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "browser",
+   "type": "external",
+   "label": "Browser",
+   "sublabel": "dashboard, predict, scan",
+   "pos": [
+    40,
+    40
+   ],
+   "size": [
+    120,
+    60
+   ]
+  },
+  {
+   "id": "ai-client",
+   "type": "external",
+   "label": "AI client",
+   "sublabel": "IDE or agent",
+   "pos": [
+    40,
+    170
+   ],
+   "size": [
+    120,
+    60
+   ]
+  },
+  {
+   "id": "sdk-caller",
+   "type": "external",
+   "label": "SDK caller",
+   "sublabel": "@vibit/sdk",
+   "pos": [
+    40,
+    300
+   ],
+   "size": [
+    120,
+    60
+   ]
+  },
+  {
+   "id": "vercel-cron",
+   "type": "cloud",
+   "label": "Vercel Cron",
+   "sublabel": "daily 06:00 UTC",
+   "pos": [
+    40,
+    430
+   ],
+   "size": [
+    120,
+    60
+   ]
+  },
+  {
+   "id": "mcp-proxy",
+   "type": "backend",
+   "label": "@vibit/mcp",
+   "sublabel": "stdio proxy",
+   "pos": [
+    230,
+    170
+   ],
+   "size": [
+    130,
+    60
+   ]
+  },
+  {
+   "id": "pages",
+   "type": "frontend",
+   "label": "App pages",
+   "sublabel": "RSC + Suspense",
+   "pos": [
+    440,
+    40
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "handlers",
+   "type": "backend",
+   "label": "Route handlers",
+   "sublabel": "/api/v1 + /api/mcp",
+   "tag": "rate limited",
+   "pos": [
+    440,
+    300
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "cron-route",
+   "type": "security",
+   "label": "Cron route",
+   "sublabel": "/api/cron/watch",
+   "tag": "CRON_SECRET",
+   "pos": [
+    440,
+    430
+   ],
+   "size": [
+    140,
+    64
+   ]
+  },
+  {
+   "id": "watch",
+   "type": "backend",
+   "label": "Watch checker",
+   "sublabel": "alerts, 6h dedupe",
+   "pos": [
+    440,
+    560
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "risk-service",
+   "type": "backend",
+   "label": "Risk service",
+   "sublabel": "forecast, signal, brief",
+   "pos": [
+    660,
+    40
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "scan-service",
+   "type": "backend",
+   "label": "Scan service",
+   "sublabel": "Bitsec or heuristic",
+   "pos": [
+    660,
+    300
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "agent-runner",
+   "type": "backend",
+   "label": "Agent runner",
+   "sublabel": "4 specialists + vibit",
+   "pos": [
+    660,
+    430
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "backend",
+   "label": "Subnet gateway",
+   "sublabel": "recordCall + memo",
+   "tag": "mock unless live + key",
+   "pos": [
+    880,
+    60
+   ],
+   "size": [
+    140,
+    280
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Store",
+   "sublabel": "memory + JSON file",
+   "pos": [
+    880,
+    430
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "synth",
+   "type": "cloud",
+   "label": "Synth SN50",
+   "sublabel": "price fan 1h / 24h",
+   "pos": [
+    1100,
+    40
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "vanta",
+   "type": "cloud",
+   "label": "Vanta SN8",
+   "sublabel": "miner positions",
+   "pos": [
+    1100,
+    130
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "numinous",
+   "type": "cloud",
+   "label": "Numinous SN6",
+   "sublabel": "event forecasts",
+   "pos": [
+    1100,
+    220
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "chutes",
+   "type": "cloud",
+   "label": "Chutes SN64",
+   "sublabel": "LLM inference",
+   "pos": [
+    1100,
+    310
+   ],
+   "size": [
+    140,
+    60
+   ]
+  },
+  {
+   "id": "bitsec",
+   "type": "backend",
+   "label": "Bitsec worker",
+   "sublabel": "SN60 agent, Python",
+   "pos": [
+    1100,
+    440
+   ],
+   "size": [
+    140,
+    60
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "apps/web: Next.js 16 on Vercel",
+   "wraps": [
+    "pages",
+    "handlers",
+    "cron-route",
+    "watch",
+    "risk-service",
+    "scan-service",
+    "agent-runner",
+    "gateway",
+    "store"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Bittensor subnet APIs",
+   "wraps": [
+    "synth",
+    "vanta",
+    "numinous",
+    "chutes"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Docker, own token",
+   "wraps": [
+    "bitsec"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "browse",
+   "from": "browser",
+   "to": "pages",
+   "label": "HTTPS",
+   "variant": "emphasis"
+  },
+  {
+   "id": "stdio",
+   "from": "ai-client",
+   "to": "mcp-proxy",
+   "label": "stdio"
+  },
+  {
+   "id": "proxy-rpc",
+   "from": "mcp-proxy",
+   "to": "handlers",
+   "label": "JSON-RPC"
+  },
+  {
+   "id": "sdk-rest",
+   "from": "sdk-caller",
+   "to": "handlers",
+   "label": "REST"
+  },
+  {
+   "id": "cron-call",
+   "from": "vercel-cron",
+   "to": "cron-route",
+   "label": "Bearer",
+   "variant": "security"
+  },
+  {
+   "id": "pages-service",
+   "from": "pages",
+   "to": "risk-service",
+   "label": "render",
+   "variant": "emphasis"
+  },
+  {
+   "id": "handlers-service",
+   "from": "handlers",
+   "to": "risk-service",
+   "label": "predict"
+  },
+  {
+   "id": "handlers-scan",
+   "from": "handlers",
+   "to": "scan-service",
+   "label": "scan"
+  },
+  {
+   "id": "handlers-agents",
+   "from": "handlers",
+   "to": "agent-runner",
+   "label": "run"
+  },
+  {
+   "id": "cron-agents",
+   "from": "cron-route",
+   "to": "agent-runner",
+   "label": "runAll"
+  },
+  {
+   "id": "cron-watch",
+   "from": "cron-route",
+   "to": "watch",
+   "label": "checkAll"
+  },
+  {
+   "id": "agents-scan",
+   "from": "agent-runner",
+   "to": "scan-service",
+   "label": "quill"
+  },
+  {
+   "id": "service-gateway",
+   "from": "risk-service",
+   "to": "gateway",
+   "label": "calls",
+   "variant": "emphasis"
+  },
+  {
+   "id": "scan-gateway",
+   "from": "scan-service",
+   "to": "gateway",
+   "label": "calls"
+  },
+  {
+   "id": "agents-store",
+   "from": "agent-runner",
+   "to": "store",
+   "label": "AgentRun",
+   "variant": "dashed"
+  },
+  {
+   "id": "watch-store",
+   "from": "watch",
+   "to": "store",
+   "label": "alerts",
+   "variant": "dashed"
+  },
+  {
+   "id": "gateway-store",
+   "from": "gateway",
+   "to": "store",
+   "label": "CallRecord",
+   "variant": "dashed"
+  },
+  {
+   "id": "to-synth",
+   "from": "gateway",
+   "to": "synth",
+   "label": "Apikey"
+  },
+  {
+   "id": "to-vanta",
+   "from": "gateway",
+   "to": "vanta",
+   "label": "Bearer"
+  },
+  {
+   "id": "to-numinous",
+   "from": "gateway",
+   "to": "numinous",
+   "label": "public"
+  },
+  {
+   "id": "to-chutes",
+   "from": "gateway",
+   "to": "chutes",
+   "label": "chat"
+  },
+  {
+   "id": "to-bitsec",
+   "from": "gateway",
+   "to": "bitsec",
+   "label": "jobs",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Three ways in",
+   "items": [
+    "Browser pages call the lib functions directly as server components",
+    "REST /api/v1 for @vibit/sdk, JSON-RPC /api/mcp for AI clients",
+    "@vibit/mcp is a stdio proxy that forwards every message to /api/mcp"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "One gateway to the subnets",
+   "items": [
+    "Every subnet call goes through recordCall: timed, retried once, sha256 of input and output",
+    "memo caches Synth 5 min and Vanta 10 min; failed calls are not cached",
+    "VIBIT_DATA=mock by default; a subnet is live only with VIBIT_DATA=live and its key"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Agents and watchlist",
+   "items": [
+    "atlas (market), nimbus (positions), lumen (events), quill (contracts) use deterministic rules",
+    "The vibit coordinator runs last and writes the briefing with Chutes",
+    "The watch checker reuses assetView, eventsView and refreshScan"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Trust boundaries",
+   "items": [
+    "Cron route compares CRON_SECRET with timingSafeEqual",
+    "The Bitsec worker runs the miner agent in a subprocess with a timeout and its own bearer token",
+    "Keys only from environment variables"
+   ]
+  },
+  {
+   "dot": "slate",
+   "title": "Where in the code",
+   "items": [
+    "apps/web/src/lib/service.ts, risk/score.ts",
+    "apps/web/src/lib/subnets/call.ts, registry.ts",
+    "apps/web/src/lib/agents.ts, watch.ts, security/scan.ts",
+    "packages/mcp/src/server.ts, workers/bitsec/worker.py"
+   ]
+  }
+ ]
+}

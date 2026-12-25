@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/lana/Downloads/vibit-app/docs/architecture/src/predict.sequence.json",
+    "sha256": "a3b0710e2387a5ad1f5ea48813bb057d5647dfb115d90c3d7720b21fa02e240e",
+    "bytes": 4301
+  },
+  "artifact": {
+    "path": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-predict.html",
+    "sha256": "a18ac51b7f2616f872d39e8f1ca6e777ddb1f2c8e9ec5c3c4b1af9673256c397",
+    "bytes": 846056
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-predict.finalize.json",
+    "summaryReceipt": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-predict.finalize-summary.json",
+    "browserCheckReceipt": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-predict.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "summary": "Ships offline Direct Edit, four hand-drawn presets, Direction 1 icons, .pptx/.excalidraw export, Big-3 layout upgrades, and Kotlin/TS fixes.",
+    "checkedAt": "2026-12-24T12:10:57.050Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.4.0. A previous check at 2026-12-24T12:10:57.050Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3902,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3e6b30f2-d01c-4e95-87b6-c0e91dfc4e38",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/scan.sequence.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-scan.html",
+  "specification": {
+    "sha256": "a150152b89eecb0eda8c5d3e274b28a0bb9c523659df49079fdd9d3499824f31",
+    "bytes": 4766
+  },
+  "artifact": {
+    "sha256": "9f2e188235a27e0961ba45617061cb1e819e86c1921abc9a861c977559eea4f2",
+    "bytes": 847664
+  }
+}

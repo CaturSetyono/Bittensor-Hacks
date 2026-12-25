@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Flow 1: market prediction (GET /api/v1/predict)",
+    "output": "docs/architecture/flow-predict.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "caller", "type": "external", "label": "Caller", "sublabel": "page, SDK or MCP" },
+    { "id": "route", "type": "backend", "label": "Predict route", "sublabel": "/api/v1/predict" },
+    { "id": "service", "type": "backend", "label": "Risk service", "sublabel": "assetView" },
+    { "id": "gateway", "type": "backend", "label": "Subnet gateway", "sublabel": "recordCall + memo" },
+    { "id": "synth", "type": "cloud", "label": "Synth", "sublabel": "SN50" },
+    { "id": "vanta", "type": "cloud", "label": "Vanta", "sublabel": "SN8" },
+    { "id": "numinous", "type": "cloud", "label": "Numinous", "sublabel": "SN6" },
+    { "id": "store", "type": "database", "label": "Store", "sublabel": "calls, forecasts" }
+  ],
+  "segments": [
+    { "from": 160, "to": 270, "label": "Request" },
+    { "from": 280, "to": 580, "label": "Subnet calls (parallel)" },
+    { "from": 590, "to": 760, "label": "Score and reply" }
+  ],
+  "messages": [
+    { "id": "get", "from": "caller", "to": "route", "y": 180, "label": "GET asset=BTC 24h", "variant": "emphasis" },
+    { "id": "view", "from": "route", "to": "service", "y": 208, "label": "assetView()" },
+    { "id": "fan-out", "from": "service", "to": "gateway", "y": 236, "label": "3 calls at once", "note": "Promise.all over Synth, Vanta and Numinous" },
+    { "id": "synth-req", "from": "gateway", "to": "synth", "y": 296, "label": "prediction percentiles", "note": "memo 5 min; mock fan unless live and keyed" },
+    { "id": "synth-res", "from": "synth", "to": "gateway", "y": 352, "label": "p05..p95 fan", "variant": "return" },
+    { "id": "vanta-req", "from": "gateway", "to": "vanta", "y": 380, "label": "miner positions", "note": "memo 10 min" },
+    { "id": "vanta-res", "from": "vanta", "to": "gateway", "y": 424, "label": "long / short share", "variant": "return" },
+    { "id": "num-req", "from": "gateway", "to": "numinous", "y": 452, "label": "forecasts, limit 200" },
+    { "id": "num-res", "from": "numinous", "to": "gateway", "y": 480, "label": "event probabilities", "variant": "return" },
+    { "id": "log", "from": "gateway", "to": "store", "y": 508, "label": "CallRecord per call", "variant": "dashed", "note": "latency, status, sha256 of input and output" },
+    { "id": "data", "from": "gateway", "to": "service", "y": 564, "label": "data + call records", "variant": "return" },
+    { "id": "snapshot", "from": "service", "to": "store", "y": 604, "label": "forecast snapshot", "variant": "dashed", "note": "one per asset, horizon and hour; settled later for calibration" },
+    { "id": "scored", "from": "service", "to": "route", "y": 676, "label": "signal + risk level", "variant": "return", "note": "signal = 0.5 Synth + 0.3 Vanta + 0.2 event pressure" },
+    { "id": "reply", "from": "route", "to": "caller", "y": 740, "label": "200 JSON with calls", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "route", "from": 176, "to": 746, "type": "backend" },
+    { "participant": "service", "from": 204, "to": 682, "type": "backend" },
+    { "participant": "gateway", "from": 232, "to": 570, "type": "backend" },
+    { "participant": "synth", "from": 292, "to": 358, "type": "cloud" },
+    { "participant": "vanta", "from": 376, "to": 430, "type": "cloud" },
+    { "participant": "numinous", "from": 448, "to": 486, "type": "cloud" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "What the caller gets", "items": ["Synth price fan and annualised volatility", "Vanta miner long/short consensus", "Top conflict events from Numinous and a signal from -100 to +100"] },
+    { "dot": "orange", "title": "Partial failure", "items": ["Each subnet call is wrapped, so one failing subnet leaves an error field, not a 500", "Missing parts drop out and the signal weights are spread over the rest", "Synth does not cover HBAR, so its forecast is null"] },
+    { "dot": "cyan", "title": "Provenance", "items": ["Every response lists the call records it used", "Ledger page and /api/v1/calls show the same records", "Code: apps/web/src/lib/service.ts, lib/risk/score.ts"] }
+  ]
+}

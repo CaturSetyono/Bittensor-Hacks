@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "db9ead9f-8c30-484a-aecc-e7429153c6d2",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-market.dataflow.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-market-prediction.html",
+  "specification": {
+    "sha256": "f31d635e4de4ad7239a65831e18dd11bd2a36be971bdda541d39990ad5a8dc55",
+    "bytes": 7996
+  },
+  "artifact": {
+    "sha256": "79fc45b35c6cac963cca5f4662613a73b7ff7e26d5a98e1991cbf0039505fcb1",
+    "bytes": 856289
+  }
+}

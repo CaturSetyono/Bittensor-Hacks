@@ -1,0 +1,17 @@
+{
+  "name": "vibit",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter @vibit/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "check:links": "node scripts/check-links.mjs",
+    "prepare": "husky",
+    "smoke": "node apps/web/scripts/smoke.mjs"
+  },
+  "packageManager": "pnpm@10.9.0",
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

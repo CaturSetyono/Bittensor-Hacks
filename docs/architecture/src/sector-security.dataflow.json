@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Sector 2: security intelligence",
+    "output": "docs/architecture/sector-security-intelligence.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Input"
+    },
+    {
+      "label": "Scan engine"
+    },
+    {
+      "label": "Report"
+    },
+    {
+      "label": "Score and explain"
+    },
+    {
+      "label": "Act"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "files",
+      "type": "external",
+      "label": "Solidity files",
+      "sublabel": "1-20 files, up to 200 kB",
+      "tag": "POST /api/v1/scan",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "worker",
+      "type": "security",
+      "label": "SN60 Bitsec \u00b7 test",
+      "sublabel": "stand-in agent, async job",
+      "tag": "stand-in agent only",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "heuristic",
+      "type": "backend",
+      "label": "Heuristic rules",
+      "sublabel": "10 checks, not a subnet",
+      "tag": "not a subnet",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "report",
+      "type": "database",
+      "label": "Scan report",
+      "sublabel": "findings by severity",
+      "tag": "in-memory store",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "score",
+      "type": "backend",
+      "label": "Security score",
+      "sublabel": "100 - 40/20/8/3 per finding",
+      "tag": "0 to 100",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "chutes",
+      "type": "cloud",
+      "label": "SN64 Chutes \u00b7 MOCK",
+      "sublabel": "summary under 120 words",
+      "tag": "MOCK: template",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "brief",
+      "type": "frontend",
+      "label": "Contract Risk Brief",
+      "sublabel": "/brief/[scan id]",
+      "tag": "MCP risk_brief",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "quill",
+      "type": "security",
+      "label": "quill",
+      "sublabel": "block < 30, caution < 60",
+      "tag": "Contract Auditor",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "Scan page",
+      "sublabel": "/security/[id]",
+      "tag": "MCP get_scan",
+      "stage": 4,
+      "row": 2
+    },
+    {
+      "id": "watch",
+      "type": "messagebus",
+      "label": "Watch contract",
+      "sublabel": "alert when a scan finishes",
+      "tag": "6 h dedupe",
+      "stage": 4,
+      "row": 3
+    }
+  ],
+  "flows": [
+    {
+      "id": "to-worker",
+      "from": "files",
+      "to": "worker",
+      "label": "worker set",
+      "variant": "emphasis"
+    },
+    {
+      "id": "to-heuristic",
+      "from": "files",
+      "to": "heuristic",
+      "label": "no worker"
+    },
+    {
+      "id": "worker-report",
+      "from": "worker",
+      "to": "report",
+      "label": "report (polled)",
+      "variant": "dashed"
+    },
+    {
+      "id": "heuristic-report",
+      "from": "heuristic",
+      "to": "report",
+      "label": "findings"
+    },
+    {
+      "id": "report-score",
+      "from": "report",
+      "to": "score",
+      "label": "findings"
+    },
+    {
+      "id": "report-chutes",
+      "from": "report",
+      "to": "chutes",
+      "label": "top 15 findings"
+    },
+    {
+      "id": "score-brief",
+      "from": "score",
+      "to": "brief",
+      "label": "score + level"
+    },
+    {
+      "id": "score-quill",
+      "from": "score",
+      "to": "quill",
+      "label": "score"
+    },
+    {
+      "id": "chutes-page",
+      "from": "chutes",
+      "to": "page",
+      "label": "summary"
+    },
+    {
+      "id": "report-watch",
+      "from": "report",
+      "to": "watch",
+      "label": "status",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Status, 24 Dec 2026",
+      "items": [
+        "0 of 2 security subnets live",
+        "SN60 Bitsec: worker and adapter built, tested end to end only with a stand-in agent; a real miner agent and a host are still needed",
+        "SN64 Chutes: no CHUTES_API_KEY yet, so summaries use the template text",
+        "Without VIBIT_BITSEC_WORKER_URL in live mode, scans use the heuristic rules, recorded as mock and labelled not a subnet"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Scan flow",
+      "items": [
+        "Engine is chosen when the scan is created: Bitsec if the worker is configured, otherwise the heuristic",
+        "Bitsec: POST /scans returns a job id, the scan stays running, and GET /api/v1/scan/{id} or the watch check polls GET /scans/{id}",
+        "If the worker call fails the scan is marked failed; it does not fall back to the heuristic",
+        "Every call goes through recordCall with sha256 of input and output; POST /api/v1/scan is limited to 10 per minute"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Scoring and decisions",
+      "items": [
+        "Score: 100 minus 40 per critical, 20 high, 8 medium, 3 low; only finished scans count",
+        "Risk level high below 30, elevated below 60",
+        "quill: block below 30, caution below 60 or while a scan is running, pass otherwise; first run scans the bundled sample vault"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What is missing",
+      "items": [
+        "A real Bitsec miner agent and a host for the Docker worker",
+        "CHUTES_API_KEY for written summaries",
+        "Wallet and token address risk: not built; SN134 Chain Insights is the backup candidate (only the robinhood network today)",
+        "Scanning by on-chain address: not supported, files only",
+        "A watched contract alerts only when a running scan finishes, not when its score changes"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Where in the code",
+      "items": [
+        "apps/web/src/lib/security/scan.ts, heuristic.ts",
+        "apps/web/src/lib/subnets/bitsec.ts, chutes.ts; workers/bitsec/worker.py",
+        "apps/web/src/lib/risk/score.ts (securityScore, riskLevel)",
+        "apps/web/src/lib/agents.ts (quill), watch.ts"
+      ]
+    }
+  ]
+}

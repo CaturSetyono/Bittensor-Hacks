@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Flow 2: contract security scan with Bitsec (SN60)",
+    "output": "docs/architecture/flow-scan.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "user", "type": "external", "label": "User", "sublabel": "scan form or SDK" },
+    { "id": "route", "type": "backend", "label": "Scan routes", "sublabel": "/api/v1/scan" },
+    { "id": "scan", "type": "backend", "label": "Scan service", "sublabel": "createScan, refreshScan" },
+    { "id": "worker", "type": "backend", "label": "Bitsec worker", "sublabel": "worker.py" },
+    { "id": "agent", "type": "security", "label": "SN60 agent", "sublabel": "subprocess" },
+    { "id": "chutes", "type": "cloud", "label": "Chutes", "sublabel": "SN64" },
+    { "id": "store", "type": "database", "label": "Store", "sublabel": "scans, calls" }
+  ],
+  "segments": [
+    { "from": 160, "to": 450, "label": "Submit" },
+    { "from": 462, "to": 590, "label": "Background job" },
+    { "from": 604, "to": 870, "label": "Poll and finish" }
+  ],
+  "messages": [
+    { "id": "post", "from": "user", "to": "route", "y": 180, "label": "POST /api/v1/scan", "variant": "emphasis", "note": "rate limit 10 per minute; sources up to 200 KB" },
+    { "id": "create", "from": "route", "to": "scan", "y": 236, "label": "createScan(files)", "note": "engine is bitsec when live with a worker URL, else heuristic rules done at once" },
+    { "id": "submit", "from": "scan", "to": "worker", "y": 300, "label": "POST /scans", "variant": "security", "note": "bearer token, sent once, no retry" },
+    { "id": "job-id", "from": "worker", "to": "scan", "y": 356, "label": "job id", "variant": "return" },
+    { "id": "save-running", "from": "scan", "to": "store", "y": 384, "label": "report: running", "variant": "dashed" },
+    { "id": "report-1", "from": "scan", "to": "route", "y": 412, "label": "ScanReport", "variant": "return" },
+    { "id": "accepted", "from": "route", "to": "user", "y": 440, "label": "201 running", "variant": "return" },
+    { "id": "spawn", "from": "worker", "to": "agent", "y": 480, "label": "runner.py", "variant": "emphasis", "note": "temp dir, safe paths, timeout" },
+    { "id": "result", "from": "agent", "to": "worker", "y": 536, "label": "agent report", "variant": "return", "note": "timeout or no report marks the job failed" },
+    { "id": "poll", "from": "user", "to": "route", "y": 620, "label": "GET scan/{id}" },
+    { "id": "refresh", "from": "route", "to": "scan", "y": 648, "label": "refreshScan(id)" },
+    { "id": "status", "from": "scan", "to": "worker", "y": 676, "label": "GET /scans/{id}" },
+    { "id": "done", "from": "worker", "to": "scan", "y": 704, "label": "done + findings", "variant": "return" },
+    { "id": "summary", "from": "scan", "to": "chutes", "y": 732, "label": "explain findings", "note": "template summary when Chutes is not live" },
+    { "id": "summary-text", "from": "chutes", "to": "scan", "y": 788, "label": "plain summary", "variant": "return" },
+    { "id": "save-done", "from": "scan", "to": "store", "y": 816, "label": "findings, summary", "variant": "dashed" },
+    { "id": "report-2", "from": "scan", "to": "route", "y": 840, "label": "report done", "variant": "return" },
+    { "id": "final", "from": "route", "to": "user", "y": 864, "label": "findings + score", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "route", "from": 176, "to": 446, "type": "backend" },
+    { "participant": "scan", "from": 232, "to": 418, "type": "backend" },
+    { "participant": "worker", "from": 296, "to": 542, "type": "backend" },
+    { "participant": "agent", "from": 476, "to": 542, "type": "security" },
+    { "participant": "route", "from": 616, "to": 870, "type": "backend" },
+    { "participant": "scan", "from": 644, "to": 846, "type": "backend" },
+    { "participant": "worker", "from": 672, "to": 710, "type": "backend" },
+    { "participant": "chutes", "from": 728, "to": 794, "type": "cloud" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Isolation", "items": ["The miner agent runs in its own Python process with -I and a timeout", "File paths are checked before they are written to a temp dir", "The worker needs its own bearer token"] },
+    { "dot": "orange", "title": "Fallback", "items": ["Mock mode or no worker URL: heuristic rules scan at once and return done", "Comments are stripped before the rules run", "A failed submit stores the scan as failed"] },
+    { "dot": "emerald", "title": "Who else polls", "items": ["The watch checker calls refreshScan for watched contracts and alerts when a scan finishes", "Agent quill gives each scan pass, caution or block", "Code: apps/web/src/lib/security/scan.ts, workers/bitsec/worker.py"] }
+  ]
+}

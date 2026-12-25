@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d73d8c4e-964f-4528-a0f5-42b6be86716b",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/predict.sequence.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-predict.html",
+  "specification": {
+    "sha256": "a3b0710e2387a5ad1f5ea48813bb057d5647dfb115d90c3d7720b21fa02e240e",
+    "bytes": 4301
+  },
+  "artifact": {
+    "sha256": "a18ac51b7f2616f872d39e8f1ca6e777ddb1f2c8e9ec5c3c4b1af9673256c397",
+    "bytes": 846056
+  }
+}

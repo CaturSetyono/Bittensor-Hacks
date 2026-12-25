@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "514e17db-4ccf-4231-832e-45c856701b91",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/agents.sequence.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/flow-agents.html",
+  "specification": {
+    "sha256": "b95771b479b0e6e0c921bdd3b44ef1114f1fb96a0e2fc4dc1d6498fc43f6565d",
+    "bytes": 5489
+  },
+  "artifact": {
+    "sha256": "47dfaff8379adb024aa69736fc90d02cab8ec81766d006d1a9bd4e1e034164c3",
+    "bytes": 849001
+  }
+}

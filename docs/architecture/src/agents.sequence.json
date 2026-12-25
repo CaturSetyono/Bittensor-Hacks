@@ -1,0 +1,303 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Flow 3: daily cron, watchlist and agent run",
+  "output": "docs/architecture/flow-agents.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "cron",
+   "type": "cloud",
+   "label": "Vercel Cron",
+   "sublabel": "06:00 UTC"
+  },
+  {
+   "id": "route",
+   "type": "security",
+   "label": "Cron route",
+   "sublabel": "/api/cron/watch"
+  },
+  {
+   "id": "watch",
+   "type": "backend",
+   "label": "Watch checker",
+   "sublabel": "checkAll"
+  },
+  {
+   "id": "runner",
+   "type": "backend",
+   "label": "Agent runner",
+   "sublabel": "runAll"
+  },
+  {
+   "id": "specialists",
+   "type": "backend",
+   "label": "Specialists",
+   "sublabel": "4 rule agents"
+  },
+  {
+   "id": "services",
+   "type": "backend",
+   "label": "Risk + scan",
+   "sublabel": "service.ts, scan.ts"
+  },
+  {
+   "id": "chutes",
+   "type": "cloud",
+   "label": "Chutes",
+   "sublabel": "SN64"
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Store",
+   "sublabel": "alerts, runs"
+  }
+ ],
+ "segments": [
+  {
+   "from": 160,
+   "to": 240,
+   "label": "Authenticate"
+  },
+  {
+   "from": 252,
+   "to": 420,
+   "label": "Watchlist"
+  },
+  {
+   "from": 432,
+   "to": 690,
+   "label": "Four specialists in parallel"
+  },
+  {
+   "from": 702,
+   "to": 900,
+   "label": "Coordinator vibit"
+  }
+ ],
+ "messages": [
+  {
+   "id": "tick",
+   "from": "cron",
+   "to": "route",
+   "y": 180,
+   "label": "GET with Bearer",
+   "variant": "security",
+   "note": "checks CRON_SECRET, else 401"
+  },
+  {
+   "id": "check",
+   "from": "route",
+   "to": "watch",
+   "y": 270,
+   "label": "checkAll()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "watch-read",
+   "from": "watch",
+   "to": "services",
+   "y": 298,
+   "label": "read views",
+   "note": "one check per watched item"
+  },
+  {
+   "id": "watch-data",
+   "from": "services",
+   "to": "watch",
+   "y": 354,
+   "label": "volatility, signal, events",
+   "variant": "return"
+  },
+  {
+   "id": "alert",
+   "from": "watch",
+   "to": "store",
+   "y": 382,
+   "label": "alert if over threshold",
+   "variant": "dashed",
+   "note": "deduped for 6 h"
+  },
+  {
+   "id": "run-all",
+   "from": "route",
+   "to": "runner",
+   "y": 450,
+   "label": "runAll()",
+   "variant": "emphasis"
+  },
+  {
+   "id": "start",
+   "from": "runner",
+   "to": "specialists",
+   "y": 478,
+   "label": "Promise.all"
+  },
+  {
+   "id": "inputs",
+   "from": "specialists",
+   "to": "services",
+   "y": 506,
+   "label": "assetView, positionView, scans",
+   "note": "rules only, no LLM"
+  },
+  {
+   "id": "facts",
+   "from": "services",
+   "to": "specialists",
+   "y": 562,
+   "label": "forecasts, events, findings",
+   "variant": "return"
+  },
+  {
+   "id": "decisions",
+   "from": "specialists",
+   "to": "runner",
+   "y": 590,
+   "label": "decisions + tone",
+   "variant": "return",
+   "note": "risk-off, reduce, block"
+  },
+  {
+   "id": "save-runs",
+   "from": "runner",
+   "to": "store",
+   "y": 646,
+   "label": "4 AgentRuns",
+   "variant": "dashed"
+  },
+  {
+   "id": "latest",
+   "from": "runner",
+   "to": "store",
+   "y": 722,
+   "label": "latest runs"
+  },
+  {
+   "id": "latest-back",
+   "from": "store",
+   "to": "runner",
+   "y": 750,
+   "label": "warn + bad items",
+   "variant": "return"
+  },
+  {
+   "id": "brief",
+   "from": "runner",
+   "to": "chutes",
+   "y": 778,
+   "label": "write briefing",
+   "note": "template if not live"
+  },
+  {
+   "id": "brief-text",
+   "from": "chutes",
+   "to": "runner",
+   "y": 834,
+   "label": "briefing",
+   "variant": "return"
+  },
+  {
+   "id": "save-vibit",
+   "from": "runner",
+   "to": "store",
+   "y": 862,
+   "label": "vibit AgentRun",
+   "variant": "dashed"
+  },
+  {
+   "id": "done",
+   "from": "route",
+   "to": "cron",
+   "y": 890,
+   "label": "checked, alerts, runs",
+   "variant": "return"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "route",
+   "from": 176,
+   "to": 896,
+   "type": "security"
+  },
+  {
+   "participant": "watch",
+   "from": 266,
+   "to": 388,
+   "type": "backend"
+  },
+  {
+   "participant": "services",
+   "from": 294,
+   "to": 360,
+   "type": "backend"
+  },
+  {
+   "participant": "runner",
+   "from": 446,
+   "to": 868,
+   "type": "backend"
+  },
+  {
+   "participant": "specialists",
+   "from": 474,
+   "to": 596,
+   "type": "backend"
+  },
+  {
+   "participant": "services",
+   "from": 502,
+   "to": 568,
+   "type": "backend"
+  },
+  {
+   "participant": "chutes",
+   "from": 774,
+   "to": 840,
+   "type": "cloud"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "violet",
+   "title": "The five agents",
+   "items": [
+    "atlas: risk stance per asset from Synth, Vanta, Numinous",
+    "nimbus: liquidation odds for sample leveraged positions",
+    "lumen: conflict events per country; quill: pass, caution or block per scan",
+    "vibit: coordinator, the only agent that uses an LLM"
+   ]
+  },
+  {
+   "dot": "orange",
+   "title": "Alert thresholds",
+   "items": [
+    "Forecast volatility above 100%",
+    "Market signal at +60 or -60 or beyond",
+    "Conflict event 50% likely or more; scan finished"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Other triggers",
+   "items": [
+    "POST /api/v1/agents/run (6 per minute) and the Run all button",
+    "Pages call ensureFresh: rerun when a run is older than 30 min",
+    "MCP tool run_agent runs one agent"
+   ]
+  },
+  {
+   "dot": "slate",
+   "title": "Code",
+   "items": [
+    "apps/web/src/app/api/cron/watch/route.ts",
+    "apps/web/src/lib/watch.ts",
+    "apps/web/src/lib/agents.ts"
+   ]
+  }
+ ]
+}
