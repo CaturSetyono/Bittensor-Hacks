@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f1167995-8126-44f4-95e8-ffb174c94096",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-governance.dataflow.json",
+  "output": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+  "specification": {
+    "sha256": "0780a5966ed01688258d5a75af27e0b475bcc44f7def6e4e0cbc63e9979faa6c",
+    "bytes": 4761
+  },
+  "artifact": {
+    "sha256": "27c12b21a382d90ce83733512f3aff767276055c8477a2c6becb12cd58f90cbd",
+    "bytes": 838791
+  }
+}

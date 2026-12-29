@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "438c65b5-1151-4f7e-84fa-e52e86f1c500",
+  "receiptId": "ab483502-a002-4c3b-b688-320379484762",
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
   "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-security.dataflow.json",
   "output": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-security-intelligence.html",
   "specification": {
-    "sha256": "d8b781740b01261f3f8850b02c01b5a0de24c816644f224043e0709a60c4190f",
-    "bytes": 6072
+    "sha256": "c1f290e87e241946a0f973eef5354a037939e0e01adf1eb7fe20874d70f264a3",
+    "bytes": 6146
   },
   "artifact": {
-    "sha256": "13ead4ef52e32d4b8a6d02b71d10e68ae9609443019ee951caf9ef0b33cdecbf",
-    "bytes": 844814
+    "sha256": "4b9ef749f4eb902e5c24104c6f50d79745121d023c950400f2ce89bda11333be",
+    "bytes": 844896
   }
 }

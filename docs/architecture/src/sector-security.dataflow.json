@@ -37,7 +37,7 @@
     {
       "id": "worker",
       "type": "security",
-      "label": "SN60 Bitsec \u00b7 test",
+      "label": "SN60 Bitsec · test",
       "sublabel": "stand-in agent, async job",
       "tag": "stand-in agent only",
       "stage": 1,
@@ -73,7 +73,7 @@
     {
       "id": "chutes",
       "type": "cloud",
-      "label": "SN64 Chutes \u00b7 MOCK",
+      "label": "SN64 Chutes · MOCK",
       "sublabel": "summary under 120 words",
       "tag": "MOCK: template",
       "stage": 3,
@@ -93,7 +93,7 @@
       "type": "security",
       "label": "quill",
       "sublabel": "block < 30, caution < 60",
-      "tag": "Contract Auditor",
+      "tag": "Security Auditor",
       "stage": 4,
       "row": 1
     },
@@ -184,11 +184,11 @@
   "cards": [
     {
       "dot": "rose",
-      "title": "Status, 24 Dec 2026",
+      "title": "Status, 29 Dec 2026",
       "items": [
-        "0 of 2 security subnets live",
+        "SN134 Chain Insights: adapter built, live reads ran on 29 Dec (5 subnets, 398 units); live once CHAIN_INSIGHTS_SIGNING_KEY is set",
         "SN60 Bitsec: worker and adapter built, tested end to end only with a stand-in agent; a real miner agent and a host are still needed",
-        "SN64 Chutes: no CHUTES_API_KEY yet, so summaries use the template text",
+        "SN64 Chutes: no CHUTES_API_KEY yet, so summaries and explanations use the template text",
         "Without VIBIT_BITSEC_WORKER_URL in live mode, scans use the heuristic rules, recorded as mock and labelled not a subnet"
       ]
     },
@@ -217,9 +217,9 @@
       "items": [
         "A real Bitsec miner agent and a host for the Docker worker",
         "CHUTES_API_KEY for written summaries",
-        "Wallet and token address risk: not built; SN134 Chain Insights is the backup candidate (only the robinhood network today)",
         "Scanning by on-chain address: not supported, files only",
-        "A watched contract alerts only when a running scan finishes, not when its score changes"
+        "A watched contract alerts only when a running scan finishes, not when its score changes",
+        "Subnet governance and coldkey risk (SN134 Chain Insights) are in the Sector 3 diagram"
       ]
     },
     {

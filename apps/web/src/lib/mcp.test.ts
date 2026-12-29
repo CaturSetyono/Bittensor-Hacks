@@ -47,6 +47,27 @@ assert.equal(agents.value.length, 5);
 assert.ok(agents.value.find((a: { id: string; latest: unknown }) => a.id === "atlas").latest, "latest run listed");
 assert.equal((await call("run_agent", { id: "nobody" })).isError, true);
 
+const m = await call("subnet_market", { netuid: 51 });
+assert.equal(m.isError, false);
+assert.equal(m.value.subnet.netuid, 51);
+assert.ok(m.value.structural.score >= 0 && m.value.structural.score <= 100);
+assert.equal(m.value.candles, undefined, "candles dropped");
+const gv = await call("subnet_governance", { netuid: 64 });
+assert.equal(gv.isError, false);
+assert.ok(gv.value.score >= 0 && gv.value.score <= 100);
+assert.ok(gv.value.takeover, "conviction data in the fixture");
+assert.ok(gv.value.investigation?.owners.length, "Chain Insights investigation in the fixture");
+assert.ok(gv.value.explanation.text.length > 20);
+const owner = gv.value.investigation.owners[0].coldkey;
+const ar = await call("account_risk", { coldkey: owner });
+assert.equal(ar.isError, false);
+assert.ok(ar.value.owns.some((o: { netuid: number }) => o.netuid === 64) || ar.value.card, "owner card");
+assert.equal((await call("account_risk", { coldkey: "not-a-key" })).isError, true);
+const tc = await call("subnet_trade_check", { netuid: 51, side: "buy", amount: 10 });
+assert.equal(tc.isError, false);
+assert.ok(tc.value.result.impact > 0);
+assert.equal((await call("subnet_trade_check", { netuid: 51, side: "hold", amount: 1 })).isError, true);
+
 const w = await call("watch", { kind: "asset", target: "eth" });
 assert.equal(w.value.target, "ETH");
 

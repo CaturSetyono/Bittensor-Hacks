@@ -5347,8 +5347,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="fine" x="960" y="175" class="t-frontend" font-size="7" text-anchor="middle">MCP risk_brief</text>
         </g>
 
-        <g id="node-quill" data-node-id="quill" data-node-label="quill" tabindex="0" role="button" aria-label="Focus quill, block &lt; 30, caution &lt; 60, 05 / Act" aria-pressed="false" data-node-kind="security" data-node-sublabel="block &lt; 30, caution &lt; 60" data-node-tag="Contract Auditor" data-node-context="05 / Act">
-          <title>quill · block &lt; 30, caution &lt; 60 · 05 / Act · Contract Auditor</title>
+        <g id="node-quill" data-node-id="quill" data-node-label="quill" tabindex="0" role="button" aria-label="Focus quill, block &lt; 30, caution &lt; 60, 05 / Act" aria-pressed="false" data-node-kind="security" data-node-sublabel="block &lt; 30, caution &lt; 60" data-node-tag="Security Auditor" data-node-context="05 / Act">
+          <title>quill · block &lt; 30, caution &lt; 60 · 05 / Act · Security Auditor</title>
           <rect x="904" y="242" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="904" y="242" width="112" height="58" rx="6" class="c-security" data-animate="node" style="--step:8" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(910 248) scale(0.6875)">
@@ -5357,7 +5357,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </g>
           <text data-node-label="" data-detail-anchor="" x="960" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">quill</text>
           <text data-detail="context" x="960" y="279" class="t-muted" font-size="7" text-anchor="middle">block &lt; 30, caution &lt; 60</text>
-        <text data-detail="fine" x="960" y="289" class="t-security" font-size="7" text-anchor="middle">Contract Auditor</text>
+        <text data-detail="fine" x="960" y="289" class="t-security" font-size="7" text-anchor="middle">Security Auditor</text>
         </g>
 
         <g id="node-page" data-node-id="page" data-node-label="Scan page" tabindex="0" role="button" aria-label="Focus Scan page, /security/[id], 05 / Act" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="/security/[id]" data-node-tag="MCP get_scan" data-node-context="05 / Act">
@@ -5632,12 +5632,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="card">
         <div class="card-header">
           <div class="card-dot rose"></div>
-          <h3>Status, 24 Dec 2026</h3>
+          <h3>Status, 29 Dec 2026</h3>
         </div>
         <ul>
-          <li>0 of 2 security subnets live</li>
+          <li>SN134 Chain Insights: adapter built, live reads ran on 29 Dec (5 subnets, 398 units); live once CHAIN_INSIGHTS_SIGNING_KEY is set</li>
           <li>SN60 Bitsec: worker and adapter built, tested end to end only with a stand-in agent; a real miner agent and a host are still needed</li>
-          <li>SN64 Chutes: no CHUTES_API_KEY yet, so summaries use the template text</li>
+          <li>SN64 Chutes: no CHUTES_API_KEY yet, so summaries and explanations use the template text</li>
           <li>Without VIBIT_BITSEC_WORKER_URL in live mode, scans use the heuristic rules, recorded as mock and labelled not a subnet</li>
         </ul>
       </div>
@@ -5675,9 +5675,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>A real Bitsec miner agent and a host for the Docker worker</li>
           <li>CHUTES_API_KEY for written summaries</li>
-          <li>Wallet and token address risk: not built; SN134 Chain Insights is the backup candidate (only the robinhood network today)</li>
           <li>Scanning by on-chain address: not supported, files only</li>
           <li>A watched contract alerts only when a running scan finishes, not when its score changes</li>
+          <li>Subnet governance and coldkey risk (SN134 Chain Insights) are in the Sector 3 diagram</li>
         </ul>
       </div>
 

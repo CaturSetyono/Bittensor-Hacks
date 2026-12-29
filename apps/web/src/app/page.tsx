@@ -173,7 +173,7 @@ export default function Landing() {
             <br />
             one interface.
           </h2>
-          <p className="max-w-md text-[17px] leading-snug text-[#6f6f6f]">Five subnets, each doing what its miners compete on. vibit calls them, hashes every input and output, and labels live and mock data plainly.</p>
+          <p className="max-w-md text-[17px] leading-snug text-[#6f6f6f]">Six subnets, each doing what its miners compete on. vibit calls them, hashes every input and output, and labels live and mock data plainly.</p>
         </div>
         <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {SUBNET_LIST.map((s) => (

@@ -26,8 +26,11 @@ for (const d of lumen.decisions) assert.ok(["alert", "monitor", "quiet"].include
 // First run with no scans: quill scans the sample vault, which has serious findings.
 const quill = await runAgent("quill");
 assert.equal((await store.scans()).length, 1);
-assert.equal(quill.decisions.length, 1);
-assert.ok(["block", "caution"].includes(quill.decisions[0].action), quill.decisions[0].reason);
+const contracts = quill.decisions.filter((d) => d.href?.startsWith("/security/"));
+assert.equal(contracts.length, 1);
+assert.ok(["block", "caution"].includes(contracts[0].action), contracts[0].reason);
+const subnets = quill.decisions.filter((d) => d.href?.startsWith("/market/"));
+assert.equal(subnets.length, 5, "one governance verdict per subnet vibit depends on");
 await runAgent("quill");
 assert.equal((await store.scans()).length, 1, "it does not rescan on later runs");
 

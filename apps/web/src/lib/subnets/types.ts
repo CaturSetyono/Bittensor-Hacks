@@ -1,7 +1,7 @@
 // Shared types for the subnet adapters. Every adapter returns data plus the CallRecord of the call that produced it,
 // so any number shown in the UI can be traced back to one subnet call.
 
-export type SubnetId = "synth" | "vanta" | "numinous" | "bitsec" | "chutes";
+export type SubnetId = "synth" | "vanta" | "numinous" | "bitsec" | "chutes" | "chaininsights";
 export type Sector = "prediction" | "security" | "inference";
 
 export type SubnetMeta = {

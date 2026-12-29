@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-29T14:32:44.997Z",
+  "specification": {
+    "path": "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-governance.dataflow.json",
+    "sha256": "0780a5966ed01688258d5a75af27e0b475bcc44f7def6e4e0cbc63e9979faa6c",
+    "bytes": 4761
+  },
+  "artifact": {
+    "path": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+    "sha256": "27c12b21a382d90ce83733512f3aff767276055c8477a2c6becb12cd58f90cbd",
+    "bytes": 838791
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/lana/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-governance.dataflow.json",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "0780a5966ed01688258d5a75af27e0b475bcc44f7def6e4e0cbc63e9979faa6c",
+          "bytes": 4761
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 215,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/lana/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-governance.dataflow.json",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "f1167995-8126-44f4-95e8-ffb174c94096",
+        "ok": true,
+        "command": "deliver",
+        "type": "dataflow",
+        "input": "/Users/lana/Downloads/vibit-app/docs/architecture/src/sector-governance.dataflow.json",
+        "output": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "specification": {
+          "sha256": "0780a5966ed01688258d5a75af27e0b475bcc44f7def6e4e0cbc63e9979faa6c",
+          "bytes": 4761
+        },
+        "artifact": {
+          "sha256": "27c12b21a382d90ce83733512f3aff767276055c8477a2c6becb12cd58f90cbd",
+          "bytes": 838791
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 113,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/lana/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "artifact": {
+          "sha256": "27c12b21a382d90ce83733512f3aff767276055c8477a2c6becb12cd58f90cbd",
+          "bytes": 838791
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 13,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.095505617977528,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 42,
+            "minInteriorSegmentPx": 96,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "subnet"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 6.095505617977528,
+            "semanticTextCount": 24
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "f1167995-8126-44f4-95e8-ffb174c94096"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 13,
+      "command": [
+        "/usr/local/bin/node",
+        "/Users/lana/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "f1167995-8126-44f4-95e8-ffb174c94096",
+        "artifact": {
+          "path": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html",
+          "sha256": "27c12b21a382d90ce83733512f3aff767276055c8477a2c6becb12cd58f90cbd",
+          "bytes": 838791
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "sector-subnet-governance.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.finalize.json",
+    "summaryReceipt": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.finalize-summary.json",
+    "browserCheckReceipt": "/Users/lana/Downloads/vibit-app/docs/architecture/sector-subnet-governance.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-29T14:32:45.423Z",
+  "durationMs": 426,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.5.0",
+    "severity": "normal",
+    "summary": "Ships Macro-Grid & Workflow craft, zero-dep MCP server, browser core, PR Artifacts V1, one-screen Viewer with direct HTML save, and Node Inspector.",
+    "checkedAt": "2026-12-29T14:30:05.815Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.5.0. A previous check at 2026-12-29T14:30:05.815Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.5.0. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:beaf5f36a6d929fcc8bde223c71ead1480236e4d7345e633d905bf366fa7d1cc"
+  }
+}

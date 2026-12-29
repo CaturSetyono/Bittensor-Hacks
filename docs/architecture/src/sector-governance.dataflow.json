@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Sector 3: subnet governance (SN134)",
+    "output": "docs/architecture/sector-subnet-governance.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Input"
+    },
+    {
+      "label": "Sources"
+    },
+    {
+      "label": "Score"
+    },
+    {
+      "label": "Explain"
+    },
+    {
+      "label": "Act"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "subnet",
+      "type": "external",
+      "label": "Subnet netuid",
+      "sublabel": "or a coldkey",
+      "tag": "/market/{n}/governance",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "taoswap",
+      "type": "external",
+      "label": "Taoswap API",
+      "sublabel": "locks, owner trades",
+      "tag": "not a subnet",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "ci",
+      "type": "security",
+      "label": "SN134 Chain Insights",
+      "sublabel": "owners, flows, MEV",
+      "tag": "signed free tier",
+      "stage": 1,
+      "row": 2,
+      "width": 150
+    },
+    {
+      "id": "gov",
+      "type": "backend",
+      "label": "Governance score",
+      "sublabel": "100 minus penalties",
+      "tag": "0 to 100",
+      "stage": 2,
+      "row": 0,
+      "yOffset": 9
+    },
+    {
+      "id": "chutes",
+      "type": "cloud",
+      "label": "SN64 Chutes",
+      "sublabel": "plain explanation",
+      "tag": "MOCK: template",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "quill",
+      "type": "security",
+      "label": "quill",
+      "sublabel": "block < 50",
+      "tag": "Security Auditor",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "page",
+      "type": "frontend",
+      "label": "Governance board",
+      "sublabel": "/governance",
+      "tag": "MCP governance",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "account",
+      "type": "frontend",
+      "label": "Coldkey card",
+      "sublabel": "/governance/account",
+      "tag": "MCP account_risk",
+      "stage": 2,
+      "row": 2,
+      "yOffset": 9
+    }
+  ],
+  "flows": [
+    {
+      "id": "s-t",
+      "from": "subnet",
+      "to": "taoswap",
+      "label": "pool, locks"
+    },
+    {
+      "id": "s-c",
+      "from": "subnet",
+      "to": "ci",
+      "label": "Cypher batch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "t-g",
+      "from": "taoswap",
+      "to": "gov",
+      "label": "takeover, sells"
+    },
+    {
+      "id": "c-g",
+      "from": "ci",
+      "to": "gov",
+      "label": "labels, flows"
+    },
+    {
+      "id": "g-ch",
+      "from": "gov",
+      "to": "chutes",
+      "label": "findings",
+      "variant": "dashed"
+    },
+    {
+      "id": "g-q",
+      "from": "gov",
+      "to": "quill",
+      "label": "score"
+    },
+    {
+      "id": "ch-p",
+      "from": "chutes",
+      "to": "page",
+      "label": "explanation"
+    },
+    {
+      "id": "c-a",
+      "from": "ci",
+      "to": "account",
+      "label": "card",
+      "variant": "dashed",
+      "labelDy": 16
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Status, 29 Dec 2026",
+      "items": [
+        "SN134 Chain Insights: adapter built; live reads ran on 29 Dec (5 subnets, 398 units); mock mode replays that recording",
+        "Live in the app once CHAIN_INSIGHTS_SIGNING_KEY (a fresh EVM key, no funds) is set",
+        "SN64 Chutes: no key yet, so explanations use the template text",
+        "Taoswap is market data, not a subnet, and is labelled as such"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Reads",
+      "items": [
+        "Registration: the active subnet:N@H for the netuid (netuids are reused after deregistration)",
+        "Batch 1: owner coldkeys and labels, 7-day summary, biggest wallets, sandwich trades",
+        "Batch 2: owner SubnetTrade (7 days max) and FLOWED_TO with destination labels",
+        "Each read is a recorded call with hashed input and output, cached 12 h; a 402 pauses calls for 15 min"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Scoring",
+      "items": [
+        "Taoswap: challenger can take over (-35), owner below the bar, owner selling, large sells, one dominant seller",
+        "SN134: high-risk owner label (-25), money to a high-risk address (-20), 5+ sandwiches (-10), owner net selling (-15), a big exit (-8)",
+        "Missing sections are listed as not read, never scored as zero; labels are facts, not accusations"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Where in the code",
+      "items": [
+        "apps/web/src/lib/subnets/chaininsights.ts, cia-proof.ts",
+        "apps/web/src/lib/market/governance.ts, explain.ts, view.ts",
+        "apps/web/src/components/market/governance-panel.tsx; app/(app)/governance"
+      ]
+    }
+  ]
+}

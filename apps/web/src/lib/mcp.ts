@@ -4,6 +4,8 @@ import { assetView, eventsView, InputError, isAsset, parseAsset, parseHorizon, p
 import { store } from "./store";
 import { AGENTS, isAgentId, latestRuns, runAgent } from "./agents";
 import { subnetHealth } from "./health";
+import type { TradeInput } from "./market/risk";
+import { accountView, governanceView, parseColdkey, parseNetuid, subnetMarketView, tradeCheckView } from "./market/view";
 
 type Tool = { name: string; description: string; inputSchema: Record<string, unknown>; run: (args: Record<string, unknown>) => Promise<unknown> };
 
@@ -90,7 +92,7 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "list_agents",
-    description: "The vibit agents (market forecaster, position guardian, event analyst, contract auditor, coordinator), their rules and latest decisions.",
+    description: "The vibit agents (market forecaster, position guardian, event analyst, security auditor, coordinator), their rules and latest decisions.",
     inputSchema: { type: "object", properties: {} },
     run: async () => {
       const runs = await latestRuns();
@@ -113,6 +115,51 @@ export const TOOLS: Tool[] = [
     description: "The Bittensor subnets vibit uses, whether each runs live, and 24h call health.",
     inputSchema: { type: "object", properties: {} },
     run: async () => (await subnetHealth()).map(({ meta, live, calls, errors }) => ({ netuid: meta.netuid, name: meta.name, sector: meta.sector, live, calls24h: calls, errors24h: errors })),
+  },
+  {
+    name: "subnet_market",
+    description: "Market and structural risk of one Bittensor subnet token (alpha): price, pool depth, holders, miners, deregistration, vibit structural score and market signal. Market data from the Taoswap API, not a subnet.",
+    inputSchema: { type: "object", properties: { netuid: { type: "number", description: "Subnet number, e.g. 51" } }, required: ["netuid"] },
+    run: async (a) => {
+      const v = await subnetMarketView(parseNetuid(a.netuid));
+      return { ...v, candles: undefined, subnet: { ...v.subnet, sparkline: undefined }, trades: v.trades.slice(0, 5) };
+    },
+  },
+  {
+    name: "subnet_governance",
+    description: "Governance risk of a Bittensor subnet: whether its ownership can be taken over (conviction locks), whether the owner is selling (30 days) and large sells (7 days), plus a Chain Insights (SN134) investigation: owner labels, where owner money went, sandwich trades and the biggest net flows. A 0..100 score and a plain-language explanation (Chutes, SN64). Pool and conviction data from the Taoswap API, which is not a subnet.",
+    inputSchema: { type: "object", properties: { netuid: { type: "number", description: "Subnet number, e.g. 64" } }, required: ["netuid"] },
+    run: async (a) => {
+      const g = await governanceView(parseNetuid(a.netuid));
+      return { ...g, owner30d: { ...g.owner30d, trades: g.owner30d.trades.slice(0, 5) }, bigSells7d: { ...g.bigSells7d, trades: undefined }, calls: g.calls.map((c) => ({ id: c.id, subnet: c.subnet, netuid: c.netuid, operation: c.operation, source: c.source, status: c.status })) };
+    },
+  },
+  {
+    name: "account_risk",
+    description: "Risk card of a Bittensor coldkey from Chain Insights (SN134): its labels and risk labels, money in and out in USD, where its money went, and the subnets it owns.",
+    inputSchema: { type: "object", properties: { coldkey: { type: "string", description: "48-character account key starting with 5" } }, required: ["coldkey"] },
+    run: async (a) => {
+      const v = await accountView(parseColdkey(a.coldkey));
+      return { ...v, calls: v.calls.map((c) => ({ id: c.id, subnet: c.subnet, netuid: c.netuid, source: c.source, status: c.status })) };
+    },
+  },
+  {
+    name: "subnet_trade_check",
+    description: "Pre-trade risk for buying or selling a subnet's alpha: price impact against the pool, slippage, size vs pool and volume, structural score, signal, and fill chance for a limit order. Does not place an order.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        netuid: { type: "number" },
+        side: { type: "string", enum: ["buy", "sell"] },
+        type: { type: "string", enum: ["market", "limit"], default: "market" },
+        amount: { type: "number", description: "TAO for a buy, alpha for a sell" },
+        limitPrice: { type: "number", description: "TAO per alpha, limit orders only" },
+        slippage: { type: "number", description: "Fraction, default 0.005" },
+        expiryDays: { type: "number", description: "Limit order lifetime, default 7" },
+      },
+      required: ["netuid", "side", "amount"],
+    },
+    run: async (a) => tradeCheckView(parseNetuid(a.netuid), a as Partial<TradeInput>),
   },
 ];
 

@@ -45,9 +45,11 @@ The status column shows what has been built and shown. Netuids come from taostat
 | Prediction | SN8 Vanta (Taoshi) | Long/short consensus from miners across crypto (including HBAR), forex, equities and commodities | Validator REST, API key | Adapter built and tested; runs on simulated data. Key [MENUNGGU]. |
 | Prediction | SN6 Numinous | Forecasts of news events for companies and sectors | REST, free, no key | Live in the app (no key). Mock mode uses a fixture recorded on 24 Dec. |
 | Security | SN60 Bitsec | Solidity vulnerability scans | Open-source agent (Docker + Python) | Worker (`workers/bitsec`) and adapter built; tested end to end with a stand-in agent only. Real agent and host [MENUNGGU]. |
-| Inference | SN64 Chutes | LLM inference for the app and the Bitsec agent | REST, API key | Adapter built; falls back to template text without a key. Key [MENUNGGU]. |
-| Security (backup) | SN134 Chain Insights | Address and token AML risk | npm CLI / MCP, free tier | Backup: only the `robinhood` network today |
+| Inference | SN64 Chutes | LLM inference: scan summaries, Risk Brief narratives, plain-language explanations of governance findings and pre-trade checks, and the Bitsec agent | REST, API key | Adapter built; falls back to template text without a key. Key [MENUNGGU]. |
+| Security | SN134 Chain Insights | Subnet governance investigation on the `bittensor` graph: owner coldkeys and their labels, where owner money went, owner alpha trades, sandwich trades, biggest net flows; coldkey risk cards (`/governance/account/…`) | MCP (`graph_query_batch`), free tier: 1,250 units a day for any EVM signing key, no funds or sign-up | Adapter built. Live reads ran on 29 Dec (five subnets, 398 units); mock mode uses that recording. Live in the app once `CHAIN_INSIGHTS_SIGNING_KEY` is set on the deploy [MENUNGGU]. |
 | Security (backup) | SN32 It's AI | AI-text check on listings and agent profiles | REST, Enterprise key | Backup |
+
+Market data (subnet token prices, pools, holders, conviction locks, trades) comes from the public Taoswap API. Taoswap is not a subnet, so it is not counted here, and the UI labels it "market data, not a subnet".
 
 Bonus from the rules: 2 subnets +3, 3 subnets +6, 4 subnets +8, 5 or more +10. Integrations must be "functional, demonstrable, and contribute meaningfully".
 

@@ -51,6 +51,16 @@ export const SUBNETS: Record<SubnetId, SubnetMeta> = {
     keyEnv: "CHUTES_API_KEY",
     verified: "taostats, 24 Dec 2026",
   },
+  chaininsights: {
+    id: "chaininsights",
+    netuid: 134,
+    name: "Chain Insights",
+    sector: "security",
+    produces: "Investigation graph of Bittensor: subnet owners, wallet flows, alpha trades, sandwich trades, address labels",
+    docs: "https://github.com/chainswarm/chain-insights",
+    keyEnv: "CHAIN_INSIGHTS_SIGNING_KEY",
+    verified: "services.json publisher netuid 134 and Taoswap SN134 listing, 29 Dec 2026",
+  },
 };
 
 export const SUBNET_LIST = Object.values(SUBNETS);

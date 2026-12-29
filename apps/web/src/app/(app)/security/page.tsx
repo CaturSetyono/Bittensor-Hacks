@@ -25,6 +25,13 @@ async function SecurityContent() {
   const engine = bitsecAvailable() ? "bitsec" : "heuristic";
   return (
     <Body>
+      <Link href="/governance" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-panel px-4 py-3 hover:border-edge">
+        <span>
+          <span className="block text-sm font-semibold">Subnet governance</span>
+          <span className="text-xs text-muted">Beyond contracts: takeover risk, owner selling and fragile tokens across every Bittensor subnet.</span>
+        </span>
+        <span className="text-xs font-medium">Open →</span>
+      </Link>
       <ScanForm engine={engine} />
       <Panel title="Recent scans">
         {scans.length ? (

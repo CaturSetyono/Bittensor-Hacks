@@ -1,6 +1,7 @@
 // vibit agents: small autonomous agents that turn subnet outputs into decisions. Each run reads data through the
 // service layer (so every subnet call is recorded), applies the agent's written rules, and stores an AgentRun.
 // The rules are deterministic; only the coordinator's summary uses an LLM (Chutes, with a template fallback).
+import { dependencyGovernance } from "./market/view";
 import { securityScore, isConflict } from "./risk/score";
 import { SAMPLE_CONTRACT } from "./security/sample";
 import { createScan, refreshScan } from "./security/scan";
@@ -78,12 +79,15 @@ export const AGENTS: AgentDef[] = [
   {
     id: "quill",
     name: "quill",
-    role: "Contract Auditor",
+    role: "Security Auditor",
     sector: "security",
     subnets: ["bitsec", "chutes"],
-    description: "Reviews recent contract scans and gives each one a verdict before anyone interacts with it.",
-    rules: ["Block when the security score is below 30.", "Caution below 60, or while a scan is still running.", "Pass otherwise. On its first run, with no scans yet, it scans the bundled sample vault."],
-    watches: ["recent scans"],
+    description: "Reviews recent contract scans, and the governance of the subnets vibit runs on, and gives each a verdict.",
+    rules: [
+      "Block a contract when its security score is below 30; caution below 60, or while a scan is still running; pass otherwise. On its first run, with no scans yet, it scans the bundled sample vault.",
+      "For each subnet vibit depends on (SN6, SN8, SN50, SN60, SN64): block when its governance score is below 50 (takeover possible, owner dumping), caution below 75, pass otherwise. Governance data comes from the Taoswap API, not a subnet.",
+    ],
+    watches: ["recent scans", "SN6", "SN8", "SN50", "SN60", "SN64"],
   },
 ];
 
@@ -166,6 +170,18 @@ async function runQuill(): Promise<Outcome> {
       const reason = `score ${sec.score}/100 from ${engine}${worst ? `; worst: ${worst.title} (${worst.severity})` : "; no findings"}`;
       decisions.push(sec.score < 30 ? { target: s.name, action: "block", tone: "bad", reason, href } : sec.score < 60 ? { target: s.name, action: "caution", tone: "warn", reason, href } : { target: s.name, action: "pass", tone: "ok", reason, href });
     }
+  }
+  try {
+    for (const { row, gov } of await dependencyGovernance()) {
+      callIds.push(...gov.calls.map((c) => c.id));
+      const worst = gov.flags.find((f) => f.weight > 0);
+      const reason = `governance ${gov.score}/100${worst ? `; ${worst.label.toLowerCase()}: ${worst.detail}` : "; no findings"}`;
+      const target = `SN${row.netuid} ${row.name}`;
+      const href = `/market/${row.netuid}#governance`;
+      decisions.push(gov.score < 50 ? { target, action: "block", tone: "bad", reason, href } : gov.score < 75 ? { target, action: "caution", tone: "warn", reason, href } : { target, action: "pass", tone: "ok", reason, href });
+    }
+  } catch {
+    // Market data is optional for the auditor; contract verdicts stand on their own.
   }
   return { decisions, callIds: [...new Set(callIds)] };
 }

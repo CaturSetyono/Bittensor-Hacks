@@ -68,7 +68,7 @@ export function StatsFallback() {
 /* 2. How it works ---------------------------------------------------------------- */
 
 const STEPS = [
-  { n: "01", title: "Call", body: "Adapters ask five subnets for forecasts, positioning, event odds, audits and text. Reads retry once; a subnet without a key falls back to labelled mock data.", code: ["synth.forecast(BTC, 24h)", "vanta.consensus(BTC/USDC)", "numinous.round(latest)"] },
+  { n: "01", title: "Call", body: "Adapters ask six subnets for forecasts, positioning, event odds, audits, on-chain investigations and text. Reads retry once; a subnet without a key falls back to labelled mock data.", code: ["synth.forecast(BTC, 24h)", "vanta.consensus(BTC/USDC)", "numinous.round(latest)"] },
   { n: "02", title: "Prove", body: "Every call is timed and its input and output hashed with SHA-256, then stored as a record anyone can open from the value it produced.", code: ["in  #3f9a1c0b…", "out #b7d204e1…", "412 ms · live"] },
   { n: "03", title: "Score", body: "Forecast direction, miner consensus and event pressure combine into one signal. Positions get a liquidation chance; contracts get a security score.", code: ["signal = .5 synth", "       + .3 vanta", "       + .2 events"] },
   { n: "04", title: "Act", body: "Five agents apply written rules to the scores and record each decision with its reason. Watched items raise alerts; the coordinator writes the briefing.", code: ["nimbus → reduce SOL 20x", "lumen  → monitor Iran", "quill  → caution Vault"] },
@@ -288,7 +288,7 @@ export function Developers() {
             <p className="mt-8 max-w-md text-[17px] leading-snug text-[#a3a3a3]">The same tools the dashboard uses, over MCP, REST or a typed client with no dependencies. Answers carry the ids of the calls behind them.</p>
             <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
               {[
-                ["/mcp", "MCP server", "10 tools · /api/mcp"],
+                ["/mcp", "MCP server", "14 tools · /api/mcp"],
                 ["/api/v1/openapi.json", "OpenAPI", "REST under /api/v1"],
                 ["/llms.txt", "llms.txt", "plain-text summary"],
               ].map(([href, name, note]) => (

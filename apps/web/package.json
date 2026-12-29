@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "bun src/lib/subnets/numinous.test.ts && bun src/lib/subnets/synth.test.ts && bun src/lib/subnets/vanta.test.ts && bun src/lib/subnets/call.test.ts && bun src/lib/security/heuristic.test.ts && bun src/lib/security/scan.test.ts && bun src/lib/risk/score.test.ts && bun src/lib/risk/position.test.ts && bun src/lib/risk/calibration.test.ts && bun src/lib/agents.test.ts && bun src/lib/mcp.test.ts && bun src/lib/security/csp.test.ts"
+    "test": "bun src/lib/subnets/numinous.test.ts && bun src/lib/subnets/synth.test.ts && bun src/lib/subnets/vanta.test.ts && bun src/lib/subnets/call.test.ts && bun src/lib/security/heuristic.test.ts && bun src/lib/security/scan.test.ts && bun src/lib/risk/score.test.ts && bun src/lib/risk/position.test.ts && bun src/lib/risk/calibration.test.ts && bun src/lib/agents.test.ts && bun src/lib/mcp.test.ts && bun src/lib/security/csp.test.ts && bun src/lib/market/risk.test.ts && bun src/lib/market/governance.test.ts && bun src/lib/subnets/chaininsights.test.ts"
   },
   "dependencies": {
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "lightweight-charts": "^5.4.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

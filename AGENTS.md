@@ -28,7 +28,7 @@ The current target is the 2026 Bittensor Global Hackathon, Track 3 (security int
 
 ## Skills (read before touching Hedera or ENS code)
 
-The Hedera and ENS code these skills describe came from x407 and was removed for the hackathon; the skills stay for reference. For subnet work there is no skill yet: follow the rule below and write one from the subnet's official docs first.
+The Hedera and ENS code these skills describe came from x407 and was removed for the hackathon; the skills stay for reference. For subnet work, `chain-insights` covers SN134; for any other subnet follow the rule below and write a skill from the subnet's official docs first.
 
 Project skills live in `.claude/skills/<name>/SKILL.md`. Each one is condensed from the official docs and lists its sources. Before writing or reviewing code in one of these areas, open the matching skill and follow it. If a skill marks something "(verify)", check the linked source before relying on it. If the area you are working on has no skill yet, write one first from official docs only (`.claude/skills/<name>/SKILL.md` with `name`, `description`, a `## Sources` list, and "(verify)" on anything unconfirmed) and add it to the table below in the same PR.
 
@@ -43,6 +43,7 @@ Project skills live in `.claude/skills/<name>/SKILL.md`. Each one is condensed f
 | Registering names, creating subnames, setting records from a shell | `ens-cli` |
 | Fresh ENS docs context (llms.txt, MCP servers) | `ens-building-with-ai` |
 | vibit business rules, ENS keys, HCS schema, API list, mock-to-live contract | `vibit-domain` |
+| SN134 Chain Insights: MCP endpoint, free-tier wallet proof, Bittensor graph queries, units | `chain-insights` |
 | x402 payments on Hedera, Blocky402 facilitator, paying on a borrower's behalf | `hedera-x402-payments` |
 | Hedera Agent Kit tools and when to use them instead of the SDK | `hedera-agent-kit` |
 | ERC-8004 registration on Hedera testnet, JSON-RPC relay, HCS-14 UAID | `hedera-agent-identity` |
