@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Loading } from "@/components/loading";
 import { compact, Delta, LevelPill, MarketSourceNote, SignalBar, SubnetMark, tao } from "@/components/market/bits";
-import { CandleChart } from "@/components/market/candle-chart";
+import { SubnetPriceChart } from "@/components/market/subnet-price-chart";
 import { GovernancePanel } from "@/components/market/governance-panel";
 import { TradeList } from "@/components/market/trade-list";
 import { Body, PageHead, Panel } from "@/components/ui";
@@ -96,7 +96,7 @@ async function Content({ params }: { params: Promise<{ netuid: string }> }) {
             </div>
 
             <Panel>
-              <CandleChart netuid={s.netuid} initial={v.candles} name={`${s.name} (SN${s.netuid})`} />
+              <SubnetPriceChart netuid={s.netuid} name={s.name} initial={v.candles} live={v.source === "live"} className="p-4" />
             </Panel>
 
             <div className="grid gap-4 md:grid-cols-2">

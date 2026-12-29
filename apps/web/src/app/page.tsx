@@ -7,6 +7,7 @@ import { LandingAgents } from "@/components/landing-agents";
 import { Halftone } from "@/components/landing/halftone";
 import { Comparison, Developers, HowItWorks, StatsFallback, StatsStrip, UseCases } from "@/components/landing/sections";
 import { BlindSpot, type SpotCall, type SpotTier } from "@/components/landing/blind-spot";
+import { GovernanceSection, SectionFallback, SubnetMarketSection } from "@/components/landing/market-sections";
 import { PixelText } from "@/components/pixel-text";
 import { AGENTS } from "@/lib/agents";
 import { securityScore } from "@/lib/risk/score";
@@ -24,11 +25,13 @@ const btnGhost = "inline-flex min-h-12 items-center rounded-lg border border-whi
 
 const FAQ: { q: string; a: string }[] = [
   { q: "What is vibit?", a: "A risk tool for traders and AI agents. It reads forecasts, positioning, event probabilities and contract audits from Bittensor subnets and turns them into one Risk Brief, a set of agent decisions and an API." },
-  { q: "Which subnets does it use?", a: "Synth (SN50) for price forecasts, Vanta (SN8) for miner positioning, Numinous (SN6) for event forecasts, Bitsec (SN60) for Solidity audits and Chutes (SN64) for the written summaries." },
+  { q: "Which subnets does it use?", a: "Synth (SN50) for price forecasts, Vanta (SN8) for miner positioning, Numinous (SN6) for event forecasts, Bitsec (SN60) for Solidity audits, Chain Insights (SN134) for on-chain investigations of subnet owners and wallets, and Chutes (SN64) for the written summaries and explanations." },
+  { q: "Where does the subnet market data come from?", a: "Prices, pools, holders, conviction locks and trades of subnet tokens come from the public Taoswap API. Taoswap is not a subnet, so vibit labels it market data and does not count it as a subnet integration. The trade page checks risk only; vibit never holds keys or places orders." },
+  { q: "What does the governance check look for?", a: "Whether someone can take a subnet over through conviction locks, whether its owner is selling, and who is exiting. Chain Insights (SN134) adds the owner coldkeys and their labels, where owner money went, and sandwich trades on the pool. Labels describe addresses, not intent." },
   { q: "Is the data live?", a: "Each subnet runs live once its key is configured; until then it runs on recorded or simulated data and is labelled mock everywhere it appears. The Subnets page shows which is which." },
   { q: "Is this financial advice or a security audit?", a: "No. Forecasts can be wrong, and a scan without findings does not mean a contract is safe. vibit shows where each number came from so you can judge it yourself." },
   { q: "How do agents use it?", a: "Through the MCP server at /api/mcp (or the @vibit/mcp stdio bridge), the REST API under /api/v1, or the typed @vibit/sdk client. A plain-text summary is at /llms.txt." },
-  { q: "What do the five vibit agents do?", a: "atlas sets a risk stance per asset, nimbus watches leveraged positions, lumen tracks conflict events, quill gives contracts a verdict, and vibit writes one briefing from everything they flagged. Each decision cites its rule and its subnet calls." },
+  { q: "What do the five vibit agents do?", a: "atlas sets a risk stance per asset, nimbus watches leveraged positions, lumen tracks conflict events, quill gives contracts and the subnets vibit runs on a verdict, and vibit writes one briefing from everything they flagged. Each decision cites its rule and its subnet calls." },
 ];
 
 export default function Landing() {
@@ -47,6 +50,12 @@ export default function Landing() {
             </a>
             <a href="#agents" className="hover:text-black">
               Agents
+            </a>
+            <a href="#market" className="hover:text-black">
+              Market
+            </a>
+            <a href="#governance" className="hover:text-black">
+              Governance
             </a>
             <a href="#subnets" className="hover:text-black">
               Subnets
@@ -80,14 +89,14 @@ export default function Landing() {
                   before you take it.
                 </h1>
                 <p className="rise mt-8 max-w-xl text-[clamp(17px,1.5vw,22px)] leading-snug text-[#a3a3a3] [animation-delay:300ms]">
-                  Price forecasts, trader positioning, event odds and contract audits from Bittensor subnets, read by five agents and folded into one brief. Every number keeps its source.
+                  Price forecasts, trader positioning, event odds, contract audits and subnet governance from Bittensor subnets, read by five agents and folded into one brief. Every number keeps its source.
                 </p>
                 <div className="rise mt-9 flex flex-wrap gap-3 [animation-delay:420ms]">
                   <Link href="/dashboard" className={btnLight}>
                     Open the app
                   </Link>
-                  <Link href="/security" className={btnGhost}>
-                    Scan a contract
+                  <Link href="/market" className={btnGhost}>
+                    Subnet market
                   </Link>
                 </div>
               </div>
@@ -160,6 +169,13 @@ export default function Landing() {
         </div>
       </section>
 
+      <Suspense fallback={<SectionFallback />}>
+        <SubnetMarketSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback dark />}>
+        <GovernanceSection />
+      </Suspense>
+
       <UseCases />
       <Comparison />
       <Developers />
@@ -175,7 +191,7 @@ export default function Landing() {
           </h2>
           <p className="max-w-md text-[17px] leading-snug text-[#6f6f6f]">Six subnets, each doing what its miners compete on. vibit calls them, hashes every input and output, and labels live and mock data plainly.</p>
         </div>
-        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SUBNET_LIST.map((s) => (
             <li key={s.id} className="flex flex-col gap-5 rounded-2xl bg-[#f5f5f5] p-6">
               <div className="flex items-center justify-between">

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Loading } from "@/components/loading";
 import { compact, Delta, LevelPill, MarketSourceNote, SignalBar, SubnetMark, tao } from "@/components/market/bits";
-import { CandleChart } from "@/components/market/candle-chart";
+import { SubnetPriceChart } from "@/components/market/subnet-price-chart";
 import { TradeList } from "@/components/market/trade-list";
 import { TradeTicket } from "@/components/market/trade-ticket";
 import { Body, PageHead, Panel } from "@/components/ui";
@@ -61,7 +61,7 @@ async function Content({ params, searchParams }: { params: Promise<{ netuid: str
 
         <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_260px_360px]">
           <Panel className="min-w-0">
-            <CandleChart netuid={s.netuid} initial={v.candles} height={600} name={`${s.name} (SN${s.netuid})`} />
+            <SubnetPriceChart netuid={s.netuid} name={s.name} initial={v.candles} height={560} live={v.source === "live"} className="p-4" />
           </Panel>
           <Panel title="Trades" sub="Recent swaps on the pool">
             <TradeList trades={v.trades} split />

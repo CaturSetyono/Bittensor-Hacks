@@ -70,7 +70,7 @@ export function StatsFallback() {
 const STEPS = [
   { n: "01", title: "Call", body: "Adapters ask six subnets for forecasts, positioning, event odds, audits, on-chain investigations and text. Reads retry once; a subnet without a key falls back to labelled mock data.", code: ["synth.forecast(BTC, 24h)", "vanta.consensus(BTC/USDC)", "numinous.round(latest)"] },
   { n: "02", title: "Prove", body: "Every call is timed and its input and output hashed with SHA-256, then stored as a record anyone can open from the value it produced.", code: ["in  #3f9a1c0b…", "out #b7d204e1…", "412 ms · live"] },
-  { n: "03", title: "Score", body: "Forecast direction, miner consensus and event pressure combine into one signal. Positions get a liquidation chance; contracts get a security score.", code: ["signal = .5 synth", "       + .3 vanta", "       + .2 events"] },
+  { n: "03", title: "Score", body: "Forecast direction, miner consensus and event pressure combine into one signal. Positions get a liquidation chance, contracts a security score, subnets a structural and a governance score.", code: ["signal = .5 synth", "       + .3 vanta", "       + .2 events"] },
   { n: "04", title: "Act", body: "Five agents apply written rules to the scores and record each decision with its reason. Watched items raise alerts; the coordinator writes the briefing.", code: ["nimbus → reduce SOL 20x", "lumen  → monitor Iran", "quill  → caution Vault"] },
 ];
 
@@ -142,10 +142,19 @@ const CASES = [
     mock: <Mock title="Scan · Vault.sol" rows={[{ k: "Security score", v: "44/100", tone: "bad" }, { k: "Reentrancy · line 42", v: "high", tone: "bad" }, { k: "Unchecked call · line 61", v: "medium", tone: "warn" }, { k: "quill says", v: "caution", tone: "warn" }]} foot="Example · SN60 Bitsec · SN64 Chutes summary" />,
   },
   {
+    key: "alpha",
+    label: "Alpha holders",
+    title: "Check who controls a subnet before you stake into it.",
+    points: ["Structural score for every subnet token", "Takeover risk from conviction locks", "Owner selling and large exits against the pool", "Owner money and sandwich trades traced on Chain Insights"],
+    href: "/governance",
+    cta: "Open the governance board",
+    mock: <Mock title="Governance · SN64 Chutes" rows={[{ k: "Governance score", v: "76/100", tone: "ok" }, { k: "Owner is king", v: "178% of bar", tone: "ok" }, { k: "Sandwiches · 7d", v: "5", tone: "warn" }, { k: "Owner → exchange", v: "$8.86K", tone: "warn" }]} foot="Example · Taoswap market data · SN134 Chain Insights" />,
+  },
+  {
     key: "agents",
     label: "AI agents",
     title: "Give your agent a risk check it can cite.",
-    points: ["Ten MCP tools, from predict_asset to run_agent", "Every answer includes the call ids behind it", "Typed SDK and an OpenAPI document", "llms.txt for agents that read the web"],
+    points: ["Fourteen MCP tools, from predict_asset to account_risk", "Every answer includes the call ids behind it", "Typed SDK and an OpenAPI document", "llms.txt for agents that read the web"],
     href: "/mcp",
     cta: "Connect over MCP",
     mock: <Mock title="MCP · risk_brief(BTC)" rows={[{ k: "Risk", v: "low", tone: "ok" }, { k: "Signal", v: "+6" }, { k: "Top event", v: "Iran → US 47%" }, { k: "Calls cited", v: "3" }]} foot="Example · tools/call · vibit-mcp 0.2.0" />,
@@ -155,7 +164,7 @@ const CASES = [
 export function UseCases() {
   return (
     <section className={`${wrap} py-20 lg:py-28`}>
-      <Head tag="Who it is for" title={<>Built for whoever<br />carries the risk.</>} intro="Same record, three ways in: a screen for traders, a scanner for protocol teams, an API for agents." />
+      <Head tag="Who it is for" title={<>Built for whoever<br />carries the risk.</>} intro="Same record, four ways in: a screen for traders, a scanner for protocol teams, a governance board for alpha holders, an API for agents." />
       <Tabs
         className="mt-14"
         items={CASES.map((c) => ({
@@ -193,6 +202,8 @@ const COMPARE: { f: string; apart: string; vibit: string }[] = [
   { f: "Positioning", apart: "Exchange funding and open interest", vibit: "What Vanta's ranked miners hold" },
   { f: "Event risk", apart: "Headlines you weigh yourself", vibit: "Numinous probabilities, grouped by entity" },
   { f: "Contract safety", apart: "An audit PDF from months ago", vibit: "A fresh Bitsec scan, scored and watched" },
+  { f: "Subnet token risk", apart: "A price chart and a holder count", vibit: "Structural score, market signal and a pre-trade check" },
+  { f: "Subnet control", apart: "Discord rumours about the owner", vibit: "Takeover risk, owner exits and Chain Insights money flows" },
   { f: "Where a number came from", apart: "Trust the vendor", vibit: "Subnet, mode and SHA-256 of the call" },
   { f: "Automation", apart: "Screens built for people", vibit: "MCP, REST, SDK and five agents with written rules" },
 ];
@@ -205,7 +216,7 @@ export function Comparison() {
           <Halftone color="#3f9aa8" className="opacity-25" />
         </div>
         <div className="relative">
-          <Head tag="Why vibit" title={<>One record<br />instead of four tabs.</>} intro="Each feed exists somewhere already. What did not exist is one place that puts them side by side and shows its working." />
+          <Head tag="Why vibit" title={<>One record<br />instead of six tabs.</>} intro="Each feed exists somewhere already. What did not exist is one place that puts them side by side and shows its working." />
           <div className="mt-14 overflow-hidden rounded-2xl border border-black/10 bg-white/70 backdrop-blur-sm">
             <div className={`${meta} grid grid-cols-[1.1fr_1fr_1fr] border-b border-black/10 text-[10px] text-[#6f6f6f]`}>
               <span className="px-5 py-3">Question</span>
