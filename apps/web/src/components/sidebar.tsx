@@ -12,6 +12,7 @@ const nav: { href: string; label: string; icon: IconName; group: string }[] = [
   { href: "/predict", label: "Predict", icon: "chart", group: "Market predictions" },
   { href: "/events", label: "Events", icon: "calendar", group: "Market predictions" },
   { href: "/market", label: "Subnet market", icon: "swap", group: "Market predictions" },
+  { href: "/studio", label: "Studio", icon: "terminal", group: "Market predictions" },
   { href: "/security", label: "Contract scans", icon: "shield", group: "Security intelligence" },
   { href: "/governance", label: "Subnet governance", icon: "alert", group: "Security intelligence" },
   { href: "/brief", label: "Risk Brief", icon: "doc", group: "Combined" },

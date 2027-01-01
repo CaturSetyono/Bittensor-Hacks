@@ -40,6 +40,9 @@ async function Content({ params }: { params: Promise<{ netuid: string }> }) {
     <>
       <PageHead title={`${s.name} · SN${s.netuid}`} crumbs={["Market", `SN${s.netuid}`]}>
         <MarketSourceNote source={v.source} fetchedAt={v.fetchedAt} />
+        <Link href={`/studio?netuid=${s.netuid}`} className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold hover:bg-surface">
+          Open in Studio
+        </Link>
         <Link href={`/market/${s.netuid}/trade`} className="rounded-md bg-fg px-2.5 py-1 text-xs font-semibold text-panel hover:opacity-90">
           Check a trade
         </Link>
